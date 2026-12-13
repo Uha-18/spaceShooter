@@ -69,6 +69,7 @@ const draw = (world) => {
 
   b.drawBullets(world);
   e.drawEnemies(world);
+  if (world.gameOver) r.DrawText(`GAME OVER...`, 250, 300, 50, r.GRAY);
   r.EndDrawing();
 };
 

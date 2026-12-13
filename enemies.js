@@ -3,10 +3,10 @@ const r = require("raylib");
 const createEnemy = (world) => {
   const { screen } = world;
   return {
-    x: Math.random() * (screen.width - 50),
-    y: -50,
-    width: 50,
-    height: 50,
+    x: Math.random() * (screen.width - 100),
+    y: -100,
+    width: 100,
+    height: 100,
     velocity: 150,
   };
 };

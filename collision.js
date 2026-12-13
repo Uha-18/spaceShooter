@@ -4,8 +4,8 @@ const isPlayerCollidingWithEnemy = (player, enemy) => {
   const playerRec = {
     x: player.x,
     y: player.y,
-    width: 739,
-    height: 415,
+    width: 200,
+    height: 100,
   };
 
   const enemyRec = {
@@ -45,9 +45,11 @@ const handleBulletEnemyCollision = (world) => {
   const collidedEnemies = world.enemies.filter((enemy) =>
     world.bullets.some((bullet) => isBulletCollidingWithEnemy(bullet, enemy)),
   );
+
   world.enemies = world.enemies.filter(
     (enemy) => !collidedEnemies.includes(enemy),
   );
+
   world.bullets = world.bullets.filter(
     (bullet) =>
       !collidedEnemies.some((enemy) =>
