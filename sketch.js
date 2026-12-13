@@ -12,8 +12,15 @@ const createWorld = () => {
   const world = {};
   world.screen = { width: 800, height: 800, FPS: 60 };
   initializeWindow(world.screen);
+
+  r.InitAudioDevice();
+  world.hitSound = r.LoadSound("hitSound.wav");
+  world.endSound = r.LoadSound("endSound.wav");
+
+  world.gameEnd = r.LoadTexture("gameEnd.png");
   world.texture = r.LoadTexture("spaceshooter.png");
   world.enemy = r.LoadTexture("enemy.png");
+
   world.player = { x: world.screen.width / 2.6, y: 700 };
   world.bullet = { x: world.player.x, y: world.player.y };
   world.bullets = [];
@@ -23,6 +30,7 @@ const createWorld = () => {
   world.enemyTimer = 0;
   world.enemyInterval = 1.5;
   world.gameOver = false;
+  world.endSoundPlayed = false;
 
   return world;
 };
@@ -45,6 +53,7 @@ const update = (world) => {
 
   p.updatePlayerSpaceShip(world);
   b.updateBullets(world, dt);
+  c.removeOutOfBoundsBullets(world);
 
   e.generateEnemies(world, dt);
   e.updateEnemies(world, dt);
@@ -69,11 +78,33 @@ const draw = (world) => {
 
   b.drawBullets(world);
   e.drawEnemies(world);
-  if (world.gameOver) r.DrawText(`GAME OVER...`, 250, 300, 50, r.GRAY);
+  if (world.gameOver) {
+    r.DrawTexturePro(
+      world.gameEnd,
+      {
+        x: 50,
+        y: 0,
+        width: world.gameEnd.width,
+        height: 300,
+      },
+      { x: 200, y: 100, width: 400, height: 100 },
+      { x: 0, y: 0 },
+      0,
+      r.WHITE,
+    );
+  }
   r.EndDrawing();
 };
 
-const teardown = () => {
+const teardown = (world) => {
+  r.UnloadSound(world.hitSound);
+  r.UnloadSound(world.endSound);
+
+  r.UnloadTexture(world.gameEnd);
+  r.UnloadTexture(world.texture);
+  r.UnloadTexture(world.enemy);
+
+  r.CloseAudioDevice();
   r.CloseWindow();
 };
 

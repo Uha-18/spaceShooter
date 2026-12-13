@@ -10,6 +10,6 @@ const loop = (world) => {
 const main = () => {
   const world = s.setup();
   loop(world);
-  s.teardown();
+  s.teardown(world);
 };
 main();

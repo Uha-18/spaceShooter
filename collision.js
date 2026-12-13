@@ -23,6 +23,15 @@ const hasPlayerCollision = (world) =>
     isPlayerCollidingWithEnemy(world.player, enemy),
   );
 
+const isBulletOutOfBounds = (bullet, screenHeight) =>
+  bullet.y + bullet.height < 0 || bullet.y > screenHeight;
+
+const removeOutOfBoundsBullets = (world) => {
+  world.bullets = world.bullets.filter(
+    (bullet) => !isBulletOutOfBounds(bullet, world.screen.height),
+  );
+};
+
 const isBulletCollidingWithEnemy = (bullet, enemy) => {
   const bulletRec = {
     x: bullet.x,
@@ -46,6 +55,10 @@ const handleBulletEnemyCollision = (world) => {
     world.bullets.some((bullet) => isBulletCollidingWithEnemy(bullet, enemy)),
   );
 
+  if (collidedEnemies.length > 0) {
+    r.PlaySound(world.hitSound);
+  }
+
   world.enemies = world.enemies.filter(
     (enemy) => !collidedEnemies.includes(enemy),
   );
@@ -61,6 +74,10 @@ const handleBulletEnemyCollision = (world) => {
 const handlePlayerEnemyCollision = (world) => {
   if (hasPlayerCollision(world)) {
     world.gameOver = true;
+    if (!world.endSoundPlayed) {
+      r.PlaySound(world.endSound);
+      world.endSoundPlayed = true;
+    }
   }
 };
 
@@ -68,4 +85,5 @@ module.exports = {
   handleBulletEnemyCollision,
   hasPlayerCollision,
   handlePlayerEnemyCollision,
+  removeOutOfBoundsBullets,
 };
