@@ -23,12 +23,16 @@ const createWorld = () => {
 
   world.player = { x: world.screen.width / 2.6, y: 700 };
   world.bullet = { x: world.player.x, y: world.player.y };
+
   world.bullets = [];
-  world.shootTimer = 0;
-  world.shootInterval = 0.1;
   world.enemies = [];
+
+  world.shootTimer = 0;
   world.enemyTimer = 0;
+
+  world.shootInterval = 0.2;
   world.enemyInterval = 1.5;
+
   world.gameOver = false;
   world.endSoundPlayed = false;
 
@@ -78,9 +82,11 @@ const draw = (world) => {
 
   b.drawBullets(world);
   e.drawEnemies(world);
+
   if (world.gameOver) {
     r.DrawText("GAME OVER...", 200, 200, 70, r.RED);
   }
+
   r.EndDrawing();
 };
 

@@ -19,11 +19,10 @@ const generateEnemies = (world, dt) => {
     world.enemyTimer -= world.enemyInterval;
   }
 };
-const updateEnemies = (world, dt) => {
-  for (const enemy of world.enemies) {
-    enemy.y += enemy.velocity * dt;
-  }
+const updateEnemies = ({ enemies }, dt) => {
+  enemies.map((enemy) => (enemy.y += enemy.velocity * dt));
 };
+
 const drawEnemies = (world) => {
   for (const enemy of world.enemies) {
     r.DrawTexturePro(

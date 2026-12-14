@@ -4,17 +4,18 @@ const createBullet = (world) => {
   const { player } = world;
 
   return {
-    x: player.x + 100,
+    x: player.x + 50,
     y: player.y,
     width: 10,
     height: 20,
-    velocity: 400,
+    velocity: 300,
   };
 };
 
 const updateBullets = (world, dt) => {
   world.shootTimer += dt;
   world.bullets.map((bullet) => (bullet.y -= bullet.velocity * dt));
+
   if (world.shootTimer >= world.shootInterval) {
     if (r.IsKeyDown(r.KEY_SPACE)) world.bullets.push(createBullet(world));
     world.shootTimer = 0;
