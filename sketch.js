@@ -53,7 +53,7 @@ const update = (world) => {
 
   p.updatePlayerSpaceShip(world);
   b.updateBullets(world, dt);
-  c.removeOutOfBoundsBullets(world);
+  c.removeOutOfBoundBullets(world);
 
   e.generateEnemies(world, dt);
   e.updateEnemies(world, dt);
@@ -69,8 +69,8 @@ const draw = (world) => {
 
   r.DrawTexturePro(
     world.texture,
-    { x: 0, y: 0, width: 739, height: 400 },
-    { x: player.x, y: player.y, width: 200, height: 100 },
+    { x: 0, y: 0, width: 341, height: 343 },
+    { x: player.x, y: player.y, width: 100, height: 100 },
     { x: 0, y: 0 },
     0,
     r.WHITE,
@@ -79,19 +79,7 @@ const draw = (world) => {
   b.drawBullets(world);
   e.drawEnemies(world);
   if (world.gameOver) {
-    r.DrawTexturePro(
-      world.gameEnd,
-      {
-        x: 50,
-        y: 0,
-        width: world.gameEnd.width,
-        height: 300,
-      },
-      { x: 200, y: 100, width: 400, height: 100 },
-      { x: 0, y: 0 },
-      0,
-      r.WHITE,
-    );
+    r.DrawText("GAME OVER...", 200, 200, 70, r.RED);
   }
   r.EndDrawing();
 };

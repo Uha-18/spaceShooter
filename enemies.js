@@ -28,7 +28,7 @@ const drawEnemies = (world) => {
   for (const enemy of world.enemies) {
     r.DrawTexturePro(
       world.enemy,
-      { x: 0, y: 0, width: 1024, height: 1024 },
+      { x: 0, y: 0, width: 893, height: 887 },
       { x: enemy.x, y: enemy.y, width: 100, height: 100 },
       { x: 0, y: 0 },
       0,

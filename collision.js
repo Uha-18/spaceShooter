@@ -1,10 +1,10 @@
 const r = require("raylib");
 
-const isPlayerCollidingWithEnemy = (player, enemy) => {
+const isPlayerCollidedWithEnemy = (player, enemy) => {
   const playerRec = {
     x: player.x,
     y: player.y,
-    width: 200,
+    width: 100,
     height: 100,
   };
 
@@ -18,21 +18,19 @@ const isPlayerCollidingWithEnemy = (player, enemy) => {
   return r.CheckCollisionRecs(playerRec, enemyRec);
 };
 
-const hasPlayerCollision = (world) =>
-  world.enemies.some((enemy) =>
-    isPlayerCollidingWithEnemy(world.player, enemy),
-  );
+const hasPlayerCollided = (world) =>
+  world.enemies.some((enemy) => isPlayerCollidedWithEnemy(world.player, enemy));
 
 const isBulletOutOfBounds = (bullet, screenHeight) =>
   bullet.y + bullet.height < 0 || bullet.y > screenHeight;
 
-const removeOutOfBoundsBullets = (world) => {
+const removeOutOfBoundBullets = (world) => {
   world.bullets = world.bullets.filter(
     (bullet) => !isBulletOutOfBounds(bullet, world.screen.height),
   );
 };
 
-const isBulletCollidingWithEnemy = (bullet, enemy) => {
+const isBulletCollidedWithEnemy = (bullet, enemy) => {
   const bulletRec = {
     x: bullet.x,
     y: bullet.y,
@@ -52,7 +50,7 @@ const isBulletCollidingWithEnemy = (bullet, enemy) => {
 
 const handleBulletEnemyCollision = (world) => {
   const collidedEnemies = world.enemies.filter((enemy) =>
-    world.bullets.some((bullet) => isBulletCollidingWithEnemy(bullet, enemy)),
+    world.bullets.some((bullet) => isBulletCollidedWithEnemy(bullet, enemy)),
   );
 
   if (collidedEnemies.length > 0) {
@@ -66,13 +64,13 @@ const handleBulletEnemyCollision = (world) => {
   world.bullets = world.bullets.filter(
     (bullet) =>
       !collidedEnemies.some((enemy) =>
-        isBulletCollidingWithEnemy(bullet, enemy),
+        isBulletCollidedWithEnemy(bullet, enemy),
       ),
   );
 };
 
 const handlePlayerEnemyCollision = (world) => {
-  if (hasPlayerCollision(world)) {
+  if (hasPlayerCollided(world)) {
     world.gameOver = true;
     if (!world.endSoundPlayed) {
       r.PlaySound(world.endSound);
@@ -83,7 +81,7 @@ const handlePlayerEnemyCollision = (world) => {
 
 module.exports = {
   handleBulletEnemyCollision,
-  hasPlayerCollision,
+  hasPlayerCollided,
   handlePlayerEnemyCollision,
-  removeOutOfBoundsBullets,
+  removeOutOfBoundBullets,
 };
